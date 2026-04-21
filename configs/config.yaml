@@ -1,0 +1,31 @@
+# Signal generation parameters
+signal:
+  sampling_rate: 1000        # Hz
+  duration: 10               # seconds
+  frequencies: [100, 200, 300, 350]  # Hz - source sine wave frequencies
+  amplitude_noise: 0.20      # ±20% amplitude noise
+  phase_noise_max: 6.2832    # 0 to 2π phase noise (radians)
+
+# Dataset parameters
+dataset:
+  num_windows: 3000          # total number of rows in the dataset
+  window_size: 32            # samples per window
+  train_ratio: 0.80          # 80% train, 20% validation
+  random_seed: 42            # seed for reproducibility
+
+# Model parameters
+model:
+  lstm_units: 64             # units per LSTM layer
+  lstm_layers: 2             # number of LSTM layers
+  learning_rate: 0.002       # optimizer learning rate
+  batch_size: 32             # training batch size
+  epochs: 30                 # maximum training epochs
+  early_stopping_patience: 5 # stop if val_loss does not improve for N epochs
+
+# Paths
+paths:
+  dataset_csv: "data/dataset.csv"
+  model_save: "outputs/model.keras"
+  loss_plot: "outputs/loss_curve.png"
+  reconstruction_plot: "outputs/reconstruction.png"
+  fft_plot: "outputs/fft_comparison.png"

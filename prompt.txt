@@ -1,0 +1,107 @@
+You are a senior Python machine‑learning engineer.
+I want you to design and generate a complete Python project for a signal‑processing / machine‑learning experiment, using VS Code and a Python virtual environment.
+The goal of this project is to train a neural network to recognize and reconstruct individual source sine waves from a noisy mixture of multiple signals.
+The model learns temporal frequency patterns from short signal windows and recovers the clean underlying source signal despite noise and signal overlap.
+
+Project requirements
+
+Project structure
+
+Use a clean, modular structure (src/, configs/, data/, scripts/, etc.).
+Include a .venv setup (assume the user will create it via VS Code).
+Add a requirements.txt.
+Add a readable README.md.
+
+
+Configuration management
+
+ALL experiment parameters must be stored in a configuration file, not hard‑coded.
+Use YAML (preferred) or JSON.
+Parameters must include (but are not limited to):
+
+Sampling rate- default 1 khz
+Signal duration- default 10 second
+Frequencies of source waves- default 100, 200, 300, 400 hz
+Noise levels (amplitude noise %, phase noise range)- default +-20%, 0-2 pi
+Window size- default 10 samples
+Number of windows- default 3000
+Train / test split ratio- default 80%, 20%
+Model parameters (LSTM units, number of layers, learning rate, batch size, epochs)- default 64, 2, 0.002, 32, 30
+
+
+The code must load this config at runtime so I can easily change values between runs.
+
+
+Signal generation
+
+Generate multiple sine waves with configurable frequencies.
+Add amplitude noise and phase noise.
+Combine them into a single mixed signal.
+Normalize the combined signal.
+normalize the source signals.
+
+
+Dataset creation
+
+Split the combined signal into windows.
+Each dataset sample contains:
+
+Input: a window of samples from the mixed signal
+Ground truth: the corresponding window from the clean source normalized signal
+
+
+Make the dataset reproducible (random seed configurable).
+
+
+Model
+
+Use Keras / TensorFlow.
+Two‑layer LSTM model.
+Output should reconstruct the clean signal window.
+Use Mean Squared Error (MSE) as the loss function.
+
+
+Training pipeline
+
+Separate code for:
+
+data generation
+dataset building
+model definition
+training
+evaluation
+
+
+Include basic logging (print or logging module).
+
+
+Execution
+
+Provide a single entry point (e.g. main.py).
+Running one command should:
+
+load config
+generate data
+train the model, print a graph to show how the loss function and the accuracy improve along the epochs
+evaluate on the test set (During the test phase, generate predictions using only the mixed signal inputs; do not use ground‑truth signals during inference. Use the ground‑truth clean signals only after all predictions are generated, strictly for computing evaluation metrics).
+Plot example test windows showing mixed input, clean ground truth, and reconstructed signal, and optionally compare FFTs.
+add outputs to the readme file
+
+
+Code style
+
+Clear function names
+Meaningful comments
+No unnecessary abstractions
+Assume the reader understands Python but wants clean ML code
+no more the 150 lines of code in each file
+
+
+
+Very important:
+
+Do NOT hard‑code parameters; always read them from the config.
+Explain the project structure briefly before showing code.
+Provide complete, runnable code files.
+
+Start by describing the folder structure, then show the contents of each file.
